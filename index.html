@@ -20,7 +20,7 @@
         body {
             font-family: 'Inter', sans-serif;
             /* Fundo com imagem do posto */
-            background-image: url('https://i.postimg.cc/Z5g9FhJZ/Posto-Certo-sob-Ceu-Azul.png'); 
+            background-image: url('./img/fundo-posto.png'); 
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -127,9 +127,9 @@
         
         // Ajuste os valores de "peso" para alterar a chance de cada item
         const premios = [
-            { nome: "Tente novamente!", win: false, peso: 50 },
+            { nome: "Tente novamente!", win: false, peso: 45 },
             { nome: "1 Água Mineral", win: true, peso: 15 },
-            { nome: "1 Picolé", win: true, peso: 35 }
+            { nome: "1 Picolé", win: true, peso: 40 }
         ];
 
         function sortearPremio(lista) {
