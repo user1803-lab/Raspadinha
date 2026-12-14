@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Posto Certo 7 - Raspadinha Premiada</title>
+    <title>Posto Certo 3 - Raspadinha Premiada</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Libre+Barcode+39+Text&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -20,7 +20,7 @@
         body {
             font-family: 'Inter', sans-serif;
             /* Fundo com imagem do posto */
-            background-image: url('https://i.postimg.cc/SNJP6kbQ/fundo-(1).png'); 
+            background-image: url('https://i.postimg.cc/Z5g9FhJZ/Posto-Certo-sob-Ceu-Azul.png'); 
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -87,7 +87,7 @@
 
         /* Modal */
         #result-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10; align-items: center; justify-content: center; }
-        .coupon-box { background: white; padding: 30px; border-radius: 20px; text-align: center; width: 80%; }
+        .coupon-box { background: white; padding: 30px; border-radius: 20px; text-align: center; width: 80%; max-width: 320px; }
         .btn-claim { background: var(--p-yellow); border: none; padding: 12px 25px; border-radius: 50px; font-weight: bold; cursor: pointer; margin-top: 20px; }
     </style>
 </head>
@@ -106,7 +106,7 @@
         <canvas id="scratch-canvas" width="300" height="150"></canvas>
     </div>
     
-    <div class="station-name">Posto Certo 7</div>
+    <div class="station-name">Posto Certo 3</div>
 
     <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
 </div>
@@ -125,14 +125,29 @@
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
         const cue = document.getElementById('cue');
         
+        // Ajuste os valores de "peso" para alterar a chance de cada item
         const premios = [
-            { nome: "Tente novamente!", win: false },
-            { nome: "1 Água Mineral", win: true },
-            { nome: "Garrafa Certa", win: true },
-            { nome: "1 Picolé", win: true }
+            { nome: "Tente novamente!", win: false, peso: 50 },
+            { nome: "1 Água Mineral", win: true, peso: 15 },
+            { nome: "1 Picolé", win: true, peso: 35 }
         ];
 
-        const sorteado = premios[Math.floor(Math.random() * premios.length)];
+        function sortearPremio(lista) {
+            const totalPeso = lista.reduce((soma, item) => soma + Math.max(0, item.peso), 0);
+            if (totalPeso <= 0) return lista[0];
+
+            let sorteio = Math.random() * totalPeso;
+            for (const item of lista) {
+                const pesoItem = Math.max(0, item.peso);
+                if (sorteio < pesoItem) {
+                    return item;
+                }
+                sorteio -= pesoItem;
+            }
+            return lista[lista.length - 1];
+        }
+
+        const sorteado = sortearPremio(premios);
         document.getElementById('prize-text').innerText = sorteado.nome;
 
         // Desenhar Raspadinha (Azul do Posto)
